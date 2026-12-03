@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>浅色 · 图片编辑</title>
+<link rel="stylesheet" href="../publish-bar/publish-bar.css">
+<link rel="stylesheet" href="demo.css">
+<script src="demo.js" defer></script>
+</head>
+<body class="demo-page demo-light">
+<main class="demo-main"><div class="demo-cover"><span>作品预览</span><strong>把今天留在这里</strong></div><p class="demo-caption">图片编辑器 · 保留原页面与导出区域</p><p class="demo-status" role="status" data-demo-status>样式示例，三个按钮仅记录点击，不执行平台操作。</p></main>
+<!-- 引入 publish-bar.css；icons/ 相对于放置片段的页面，按项目路径调整。 -->
+<footer class="minitool-publish-bar" aria-label="发布操作" data-publish-theme="light">
+  <div class="minitool-publish-bar__actions">
+    <div class="minitool-publish-bar__secondary">
+      <button class="minitool-publish-bar__action" type="button" data-action="save">
+        <img src="../publish-bar/icons/save-light.svg" width="24" height="24" alt="">
+        <span>保存本地</span>
+      </button>
+      <button class="minitool-publish-bar__action" type="button" data-action="upload">
+        <img src="../publish-bar/icons/upload-light.svg" width="24" height="24" alt="">
+        <span>重新上传</span>
+      </button>
+    </div>
+    <button class="minitool-publish-bar__publish" type="button" data-action="publish"><span>发笔记</span></button>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,23 +1,22 @@
-# 按需查询平台规范
+# 按需召回官方规范
 
-先确认目标客户端和最低版本，再选择实际要实现的专题。通过用户安装的 MiniTool CLI 查询结构化资料，不在 Skill 中配置服务地址、文档站路径或联调环境。
+先确认目标客户端和最低版本，再选择实际要实现的专题。一次拉取任务当前需要的章节，碰到新需求时再加读。CLI JSON 提供网页原文链接、目录修订号、正文修订号和 ETag。交付时引用实际用过的文档和正文修订号，同一任务内复用已读正文，新任务重新读取发布内容。
 
-## 查询步骤
+## 有 MiniTool CLI
 
 ```sh
+redminitool docs urls --json
 redminitool docs topics --json
 redminitool docs get h5.rewrite h5.compat resource-rules h5.zip --json
 redminitool docs get api.call api.client-version api.save-image --json
 ```
 
-使用当前版本的 `--help` 核实命令。已知专题时直接 `docs get`；不清楚 API 时先读 `api.index`，再核对签名、版本、权限、错误码和降级。一次查询当前任务需要的章节，碰到新需求时再加读。
+已知专题时可直接 `docs get`。不清楚要调用哪个 API 时先读 `api.index`，再按对应专题核对签名、版本、权限、错误码和降级。
 
-若响应提供目录修订号、正文修订号和 ETag，记录实际使用的版本；同一任务内复用已读正文，新任务重新查询。请求失败时明确记录失败，不把未验证的 API 当作可用能力。
 
-## 查询不可用
 
-没有兼容 CLI 或查询失败时，按 [离线基线](offline-baseline.md) 和 [ZIP 打包与验收](zip-artifact-spec.md) 完成基础静态 H5 工作。平台 API 和兼容条件保留为待核验项，使用基础实现或降级；不要猜测服务地址或绕过访问条件。
+## 受控能力
 
-## 平台操作
+公开章节用于理解接入条件。执行受控能力前，按能力 ID 使用已接入的官方工具查询项目、身份和环境。调用由平台校验实时授权，C 端开放遵循 Invoke 审核和服务端配置。无法核验时保留基础路径。
 
-实际使用平台能力前，核对项目、身份和权限。调用以平台实时返回为准，无法核验时保留基础路径。上传、预览和提审只执行用户已经授权的动作。
+查询不可用时按 [离线基线](offline-baseline.md) 和 [ZIP 打包与验收](zip-artifact-spec.md) 完成基础工作，明确待核验的 API 与兼容条件。

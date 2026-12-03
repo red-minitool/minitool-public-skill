@@ -8,6 +8,7 @@
 - 产物文件按当前资源加载规则核对，通过 [召回指引](recall.md) 获取 `resource-rules`。离线清单为 `.html`、`.css`、`.js`、`.png`、`.jpg`、`.jpeg`、`.gif`、`.webp`、`.svg`、`.woff`、`.woff2`、`.json`。排除源码、构建配置、`.map`、`node_modules/` 和 `.git/`。
 - 核对 HTML、CSS、JS 与延迟分片引用的文件都在包内，大小写一致，用相对路径指向实际文件。入口采用包内经典脚本，去掉 `<base>`、根绝对路径和外域资源引用。平台外移仍使用包内相对路径，资源随完整 ZIP 上传。
 - 在构建后的 `index.html` 检查 viewport、静态首屏及脚本加载顺序。JS、CSS 兼容 Chrome 61，依赖产物和按需分片也要检查。涉及启动 Loading 或游戏启动时按 `perf.startup` 召回示例。
+- 最后一次构建后，按 [产物版本追踪](artifact-trace.md) 生成根目录只读文件 `minitool-skill.json`。它是交付元数据，不需要页面引用，整理白名单时必须保留。
 
 ## 2. 生成 ZIP
 
@@ -21,8 +22,9 @@ test -f ./dist/index.html && test ! -e ./tool.zip && (
 
 ## 3. 验收交付
 
-- 有 MiniTool CLI 时，运行 `redminitool upload --file ./tool.zip --type pkg --dry-run --json`。该命令执行本地 ZIP 结构、体积与完整性校验，返回摘要，无需上传。可用参数以安装版本的帮助为准。
-- 无 CLI 时，用 `wc -c < ./tool.zip` 查压缩包字节数，用 `unzip -l ./tool.zip` 查解压总量和条目数。大小合规后运行 `unzip -t ./tool.zip` 检查完整性。用 `unzip -Z1 ./tool.zip` 核对文件清单，确认根目录 `index.html` 只出现一次，路径无重复、绝对路径或 `..`。用 `unzip -Z -l ./tool.zip` 确认无符号链接。也可使用系统压缩工具执行等效检查。
+- 安装版本开放 `upload` 时，可运行 `redminitool upload --file ./tool.zip --type pkg --dry-run --json` 做本地结构、体积与完整性预检。仅开放 Skill 管理的 CLI 版本没有这项能力，按下项独立检查，不尝试解除开关。参数以实际版本帮助为准。
+- 无 CLI 或当前版本未开放上传预检时，用 `wc -c < ./tool.zip` 查压缩包字节数，用 `unzip -l ./tool.zip` 查解压总量和条目数。大小合规后运行 `unzip -t ./tool.zip` 检查完整性。用 `unzip -Z1 ./tool.zip` 核对文件清单，确认根目录 `index.html` 只出现一次，路径无重复、绝对路径或 `..`。用 `unzip -Z -l ./tool.zip` 确认无符号链接。也可使用系统压缩工具执行等效检查。
+- 确认 ZIP 根目录的 `minitool-skill.json` 恰好一份，可解析且与最终目录中的追踪文件字节一致；其中名称、版本和摘要对应本次实际使用的 Skill，而非 CLI 版本。
 - MiniTool CLI 当前接受非空、最多 10 MiB 的 ZIP，解压最多 30 MiB、最多 2000 个条目。性能预算建议 ZIP 控制在 2 MiB 内。单个 HTML、CSS、JS、JSON 超过 2 MiB 或解压文本合计超过 5 MiB 时，检查大数据与解析成本。单条 Base64 解码后超过 100 KiB 时优先拆成包内文件，超过 1 MiB 须拆分。WebGL 等场景预算按 `perf.graphics`、`perf.metrics` 查阅。
 - 静态检查后，核验资源路径、脚本执行与核心交互。普通浏览器可做初步冒烟。同一个 ZIP 的容器验收以创服模拟器、Android 与 iOS 真机为准，交付时记录已验证项和待验证项。
 

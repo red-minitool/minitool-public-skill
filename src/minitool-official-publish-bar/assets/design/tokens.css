@@ -1,0 +1,56 @@
+/* Business action-bar tokens. Source metadata is in tokens.json. */
+:root {
+  --tool-color-brand-red: #FF2442;
+  --tool-color-surface-light: #F4F4F4;
+  --tool-color-surface-dark: rgb(15.635798 15.635798 15.635798);
+  --tool-color-ink-light: rgb(0 0 0 / 0.8);
+  --tool-color-ink-dark: rgb(255 255 255 / 0.84);
+  --tool-color-black: #000000;
+  --tool-color-white: #FFFFFF;
+  --tool-layout-bar-height: 56px;
+  --tool-layout-padding-left: 24px;
+  --tool-layout-padding-right: 16px;
+  --tool-layout-padding-top: 7px;
+  --tool-layout-padding-bottom: 6px;
+  --tool-layout-content-height: 43px;
+  --tool-layout-left-actions-gap: 14px;
+  --tool-layout-icon-label-gap: 5px;
+  --tool-control-auxiliary-width: 48px;
+  --tool-control-icon-size: 24px;
+  --tool-control-publish-width: 116px;
+  --tool-control-publish-height: 40px;
+  --tool-control-publish-border-width: 0.5px;
+  --tool-control-publish-radius: 1000px;
+  --tool-control-publish-padding-left: 16px;
+  --tool-control-publish-padding-right: 20px;
+  --tool-control-publish-padding-top: 9px;
+  --tool-control-publish-padding-bottom: 9px;
+  --tool-typography-auxiliary-font-family: "PingFang SC";
+  --tool-typography-auxiliary-font-size: 12px;
+  --tool-typography-auxiliary-font-weight: 400;
+  --tool-typography-auxiliary-letter-spacing: 0px;
+  --tool-typography-auxiliary-line-height: 1.1666666666666667;
+  --tool-typography-publish-font-family: "PingFang SC";
+  --tool-typography-publish-font-size: 16px;
+  --tool-typography-publish-font-weight: 500;
+  --tool-typography-publish-letter-spacing: 0px;
+  --tool-typography-publish-line-height: 1.5;
+  --tool-theme-light-surface: var(--tool-color-surface-light);
+  --tool-theme-light-foreground: var(--tool-color-ink-light);
+  --tool-theme-light-publish-foreground: var(--tool-color-brand-red);
+  --tool-theme-dark-surface: var(--tool-color-surface-dark);
+  --tool-theme-dark-foreground: var(--tool-color-ink-dark);
+  --tool-theme-dark-publish-foreground: var(--tool-color-white);
+}
+
+:root, [data-tool-theme="light"] {
+  --tool-surface: var(--tool-theme-light-surface);
+  --tool-foreground: var(--tool-theme-light-foreground);
+  --tool-publish-foreground: var(--tool-theme-light-publish-foreground);
+}
+
+[data-tool-theme="dark"] {
+  --tool-surface: var(--tool-theme-dark-surface);
+  --tool-foreground: var(--tool-theme-dark-foreground);
+  --tool-publish-foreground: var(--tool-theme-dark-publish-foreground);
+}

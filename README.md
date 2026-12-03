@@ -24,7 +24,8 @@ Installing a skill supplies instructions and resources to an agent. Platform CLI
 
 | Skill | Version | Purpose |
 | --- | --- | --- |
-| [minitool-h5-builder](src/minitool-h5-builder/SKILL.md) | 0.2.4-beta.1 | Build or adapt offline H5 content and verify its ZIP artifact |
+| [minitool-h5-builder](src/minitool-h5-builder/SKILL.md) | 0.3.0 | Build or adapt offline H5 content, recall current platform guidance, and trace and verify its ZIP artifact |
+| [minitool-official-publish-bar](src/minitool-official-publish-bar/SKILL.md) | 0.2.0-beta.2 | Adapt official publishing bottom bars with supplied design assets, SDK actions, safe areas, and client-version fallbacks |
 
 ## Layout and maintenance
 

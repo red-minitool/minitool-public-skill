@@ -1,0 +1,626 @@
+{
+  "color.brand-red": {
+    "type": "color",
+    "value": {
+      "colorSpace": "srgb",
+      "components": [
+        1,
+        0.1411764770746231,
+        0.25882354378700256
+      ],
+      "alpha": 1
+    },
+    "source": {
+      "sourceKind": "extracted-node-value",
+      "sourceNodeIds": [
+        "I5252:7443;12724:39603"
+      ],
+      "sourceProperty": "fills",
+      "nameOrigin": "exporter-assigned"
+    },
+    "description": "发笔记默认品牌红 #FF2442。"
+  },
+  "color.surface-light": {
+    "type": "color",
+    "value": {
+      "colorSpace": "srgb",
+      "components": [
+        0.95686274766922,
+        0.95686274766922,
+        0.95686274766922
+      ],
+      "alpha": 1
+    },
+    "source": {
+      "sourceKind": "extracted-node-value",
+      "sourceNodeIds": [
+        "5252:7433"
+      ],
+      "sourceProperty": "fills",
+      "nameOrigin": "exporter-assigned"
+    },
+    "description": "当前浅色示例底色 #F4F4F4；支持被自定义纯色替换。"
+  },
+  "color.surface-dark": {
+    "type": "color",
+    "value": {
+      "colorSpace": "srgb",
+      "components": [
+        0.06131685525178909,
+        0.06131685525178909,
+        0.06131685525178909
+      ],
+      "alpha": 1
+    },
+    "source": {
+      "sourceKind": "extracted-node-value",
+      "sourceNodeIds": [
+        "5252:7475"
+      ],
+      "sourceProperty": "fills",
+      "nameOrigin": "exporter-assigned"
+    },
+    "description": "当前深色示例底色；原始通道保留，hex 近似 #101010。"
+  },
+  "color.ink-light": {
+    "type": "color",
+    "value": {
+      "colorSpace": "srgb",
+      "components": [
+        0,
+        0,
+        0
+      ],
+      "alpha": 0.8
+    },
+    "source": {
+      "sourceKind": "existing-variable",
+      "sourceNodeIds": [
+        "5252:7438"
+      ],
+      "sourceProperty": "fills",
+      "nameOrigin": "exporter-assigned",
+      "figmaMode": "Light",
+      "figmaVariableId": "VariableID:a8a262ec0fbb356eb493029d0efc3f8cbee66dfe/14400:959",
+      "figmaVariableName": "Labels/Title",
+      "figmaCollection": "ReDs 2.2 [Color]"
+    },
+    "description": "浅底辅助文字及图标：黑色 80%。"
+  },
+  "color.ink-dark": {
+    "type": "color",
+    "value": {
+      "colorSpace": "srgb",
+      "components": [
+        1,
+        1,
+        1
+      ],
+      "alpha": 0.84
+    },
+    "source": {
+      "sourceKind": "existing-variable",
+      "sourceNodeIds": [
+        "5252:7535"
+      ],
+      "sourceProperty": "fills",
+      "nameOrigin": "exporter-assigned",
+      "figmaMode": "Dark",
+      "figmaVariableId": "VariableID:a8a262ec0fbb356eb493029d0efc3f8cbee66dfe/14400:959",
+      "figmaVariableName": "Labels/Title",
+      "figmaCollection": "ReDs 2.2 [Color]"
+    },
+    "description": "深底辅助文字及图标：白色 84%。"
+  },
+  "color.black": {
+    "type": "color",
+    "value": {
+      "colorSpace": "srgb",
+      "components": [
+        0,
+        0,
+        0
+      ],
+      "alpha": 1
+    },
+    "source": {
+      "sourceKind": "derived-base-color",
+      "sourceNodeIds": [
+        "5252:7438"
+      ],
+      "sourceProperty": "fills[0].color",
+      "nameOrigin": "exporter-assigned",
+      "derivation": "保留RGB纯黑通道，基色alpha=1；实际浅底辅助前景仍使用color.ink-light的alpha=0.8。"
+    },
+    "description": "纯黑基色：从辅助操作前景的RGB通道提取，供规则中的黑色兜底使用。"
+  },
+  "color.white": {
+    "type": "color",
+    "value": {
+      "colorSpace": "srgb",
+      "components": [
+        1,
+        1,
+        1
+      ],
+      "alpha": 1
+    },
+    "source": {
+      "sourceKind": "extracted-node-value",
+      "sourceNodeIds": [
+        "I5252:7540;12724:39603"
+      ],
+      "sourceProperty": "fills",
+      "nameOrigin": "exporter-assigned"
+    },
+    "description": "发笔记深底方案使用的纯白。"
+  },
+  "layout.bar-height": {
+    "type": "dimension",
+    "value": {
+      "value": 56,
+      "unit": "px"
+    },
+    "source": {
+      "sourceKind": "extracted-node-value",
+      "sourceNodeIds": [
+        "5252:7433"
+      ],
+      "sourceProperty": "height",
+      "nameOrigin": "exporter-assigned"
+    },
+    "description": "业务操作区高度，不包含设备安全区。"
+  },
+  "layout.padding-left": {
+    "type": "dimension",
+    "value": {
+      "value": 24,
+      "unit": "px"
+    },
+    "source": {
+      "sourceKind": "extracted-node-value",
+      "sourceNodeIds": [
+        "5252:7433"
+      ],
+      "sourceProperty": "paddingLeft",
+      "nameOrigin": "exporter-assigned"
+    },
+    "description": "操作区左侧内边距。"
+  },
+  "layout.padding-right": {
+    "type": "dimension",
+    "value": {
+      "value": 16,
+      "unit": "px"
+    },
+    "source": {
+      "sourceKind": "extracted-node-value",
+      "sourceNodeIds": [
+        "5252:7433"
+      ],
+      "sourceProperty": "paddingRight",
+      "nameOrigin": "exporter-assigned"
+    },
+    "description": "操作区右侧内边距。"
+  },
+  "layout.padding-top": {
+    "type": "dimension",
+    "value": {
+      "value": 7,
+      "unit": "px"
+    },
+    "source": {
+      "sourceKind": "extracted-node-value",
+      "sourceNodeIds": [
+        "5252:7433"
+      ],
+      "sourceProperty": "paddingTop",
+      "nameOrigin": "exporter-assigned"
+    },
+    "description": "操作区顶部内边距。"
+  },
+  "layout.padding-bottom": {
+    "type": "dimension",
+    "value": {
+      "value": 6,
+      "unit": "px"
+    },
+    "source": {
+      "sourceKind": "extracted-node-value",
+      "sourceNodeIds": [
+        "5252:7433"
+      ],
+      "sourceProperty": "paddingBottom",
+      "nameOrigin": "exporter-assigned"
+    },
+    "description": "操作区底部内边距。"
+  },
+  "layout.content-height": {
+    "type": "dimension",
+    "value": {
+      "value": 43,
+      "unit": "px"
+    },
+    "source": {
+      "sourceKind": "extracted-node-value",
+      "sourceNodeIds": [
+        "5252:7434"
+      ],
+      "sourceProperty": "height",
+      "nameOrigin": "exporter-assigned"
+    },
+    "description": "图标与文字组成的动作内容高度。"
+  },
+  "layout.left-actions-gap": {
+    "type": "dimension",
+    "value": {
+      "value": 14,
+      "unit": "px"
+    },
+    "source": {
+      "sourceKind": "extracted-node-value",
+      "sourceNodeIds": [
+        "5252:7435"
+      ],
+      "sourceProperty": "itemSpacing",
+      "nameOrigin": "exporter-assigned"
+    },
+    "description": "保存本地与重新上传之间的间距。"
+  },
+  "layout.icon-label-gap": {
+    "type": "dimension",
+    "value": {
+      "value": 5,
+      "unit": "px"
+    },
+    "source": {
+      "sourceKind": "extracted-node-value",
+      "sourceNodeIds": [
+        "5252:7436"
+      ],
+      "sourceProperty": "itemSpacing",
+      "nameOrigin": "exporter-assigned"
+    },
+    "description": "辅助动作图标与文字间距。"
+  },
+  "control.auxiliary-width": {
+    "type": "dimension",
+    "value": {
+      "value": 48,
+      "unit": "px"
+    },
+    "source": {
+      "sourceKind": "extracted-node-value",
+      "sourceNodeIds": [
+        "5252:7436"
+      ],
+      "sourceProperty": "width",
+      "nameOrigin": "exporter-assigned"
+    },
+    "description": "辅助动作项可视布局宽度；不等同于最终点击热区规范。"
+  },
+  "control.icon-size": {
+    "type": "dimension",
+    "value": {
+      "value": 24,
+      "unit": "px"
+    },
+    "source": {
+      "sourceKind": "extracted-node-value",
+      "sourceNodeIds": [
+        "5252:7437"
+      ],
+      "sourceProperty": "width",
+      "nameOrigin": "exporter-assigned"
+    },
+    "description": "源图标容器边长，原 SVG 保留 24×24。"
+  },
+  "control.publish-width": {
+    "type": "dimension",
+    "value": {
+      "value": 116,
+      "unit": "px"
+    },
+    "source": {
+      "sourceKind": "extracted-node-value",
+      "sourceNodeIds": [
+        "5252:7443"
+      ],
+      "sourceProperty": "width",
+      "nameOrigin": "exporter-assigned"
+    },
+    "description": "发笔记按钮参考宽度。"
+  },
+  "control.publish-height": {
+    "type": "dimension",
+    "value": {
+      "value": 40,
+      "unit": "px"
+    },
+    "source": {
+      "sourceKind": "extracted-node-value",
+      "sourceNodeIds": [
+        "5252:7443"
+      ],
+      "sourceProperty": "height",
+      "nameOrigin": "exporter-assigned"
+    },
+    "description": "发笔记按钮高度。"
+  },
+  "control.publish-border-width": {
+    "type": "dimension",
+    "value": {
+      "value": 0.5,
+      "unit": "px"
+    },
+    "source": {
+      "sourceKind": "extracted-node-value",
+      "sourceNodeIds": [
+        "I5252:7443;15699:40675"
+      ],
+      "sourceProperty": "strokeWeight",
+      "nameOrigin": "exporter-assigned"
+    },
+    "description": "发笔记内描边宽度。"
+  },
+  "control.publish-radius": {
+    "type": "dimension",
+    "value": {
+      "value": 1000,
+      "unit": "px"
+    },
+    "source": {
+      "sourceKind": "extracted-node-value",
+      "sourceNodeIds": [
+        "I5252:7443;15699:40675"
+      ],
+      "sourceProperty": "cornerRadius",
+      "nameOrigin": "exporter-assigned"
+    },
+    "description": "Figma 的大圆角值 1000，表现为胶囊形。"
+  },
+  "control.publish-padding-left": {
+    "type": "dimension",
+    "value": {
+      "value": 16,
+      "unit": "px"
+    },
+    "source": {
+      "sourceKind": "extracted-node-value",
+      "sourceNodeIds": [
+        "5252:7443"
+      ],
+      "sourceProperty": "paddingLeft",
+      "nameOrigin": "exporter-assigned"
+    },
+    "description": "保留源按钮左右不对称内边距。"
+  },
+  "control.publish-padding-right": {
+    "type": "dimension",
+    "value": {
+      "value": 20,
+      "unit": "px"
+    },
+    "source": {
+      "sourceKind": "extracted-node-value",
+      "sourceNodeIds": [
+        "5252:7443"
+      ],
+      "sourceProperty": "paddingRight",
+      "nameOrigin": "exporter-assigned"
+    },
+    "description": "保留源按钮左右不对称内边距。"
+  },
+  "control.publish-padding-top": {
+    "type": "dimension",
+    "value": {
+      "value": 9,
+      "unit": "px"
+    },
+    "source": {
+      "sourceKind": "extracted-node-value",
+      "sourceNodeIds": [
+        "5252:7443"
+      ],
+      "sourceProperty": "paddingTop",
+      "nameOrigin": "exporter-assigned"
+    },
+    "description": "源按钮顶部内边距。"
+  },
+  "control.publish-padding-bottom": {
+    "type": "dimension",
+    "value": {
+      "value": 9,
+      "unit": "px"
+    },
+    "source": {
+      "sourceKind": "extracted-node-value",
+      "sourceNodeIds": [
+        "5252:7443"
+      ],
+      "sourceProperty": "paddingBottom",
+      "nameOrigin": "exporter-assigned"
+    },
+    "description": "源按钮底部内边距。"
+  },
+  "typography.auxiliary": {
+    "type": "typography",
+    "value": {
+      "fontFamily": "PingFang SC",
+      "fontSize": {
+        "value": 12,
+        "unit": "px"
+      },
+      "fontWeight": 400,
+      "letterSpacing": {
+        "value": 0,
+        "unit": "px"
+      },
+      "lineHeight": 1.1666666666666667
+    },
+    "source": {
+      "sourceKind": "extracted-node-value",
+      "sourceNodeIds": [
+        "5252:7438"
+      ],
+      "sourceProperty": "fontName/fontSize/fontWeight/letterSpacing/lineHeight",
+      "nameOrigin": "exporter-assigned",
+      "originalLineHeightPx": 14,
+      "textStyleId": null
+    },
+    "description": "辅助动作文字：PingFang SC / Regular / 12px / 14px。"
+  },
+  "typography.publish": {
+    "type": "typography",
+    "value": {
+      "fontFamily": "PingFang SC",
+      "fontSize": {
+        "value": 16,
+        "unit": "px"
+      },
+      "fontWeight": 500,
+      "letterSpacing": {
+        "value": 0,
+        "unit": "px"
+      },
+      "lineHeight": 1.5
+    },
+    "source": {
+      "sourceKind": "extracted-node-value",
+      "sourceNodeIds": [
+        "I5252:7443;12724:39603"
+      ],
+      "sourceProperty": "fontName/fontSize/fontWeight/letterSpacing/lineHeight",
+      "nameOrigin": "exporter-assigned",
+      "originalLineHeightPx": 24,
+      "textStyleId": "S:d7fc3da625157b816538b772133f60d1b3c53f7e,14549:192"
+    },
+    "description": "发笔记：PingFang SC / Medium / 16px / 24px。"
+  },
+  "theme.light.surface": {
+    "type": "color",
+    "value": {
+      "colorSpace": "srgb",
+      "components": [
+        0.95686274766922,
+        0.95686274766922,
+        0.95686274766922
+      ],
+      "alpha": 1
+    },
+    "source": {
+      "sourceKind": "derived-alias",
+      "sourceNodeIds": [
+        "5252:7433"
+      ],
+      "sourceProperty": "fills",
+      "nameOrigin": "exporter-assigned"
+    },
+    "description": "底栏背景的整理后语义别名。"
+  },
+  "theme.light.foreground": {
+    "type": "color",
+    "value": {
+      "colorSpace": "srgb",
+      "components": [
+        0,
+        0,
+        0
+      ],
+      "alpha": 0.8
+    },
+    "source": {
+      "sourceKind": "derived-alias",
+      "sourceNodeIds": [
+        "5252:7438"
+      ],
+      "sourceProperty": "fills",
+      "nameOrigin": "exporter-assigned"
+    },
+    "description": "辅助文字和图标共用的语义别名。"
+  },
+  "theme.light.publish-foreground": {
+    "type": "color",
+    "value": {
+      "colorSpace": "srgb",
+      "components": [
+        1,
+        0.1411764770746231,
+        0.25882354378700256
+      ],
+      "alpha": 1
+    },
+    "source": {
+      "sourceKind": "derived-alias",
+      "sourceNodeIds": [
+        "I5252:7443;12724:39603"
+      ],
+      "sourceProperty": "fills/strokes",
+      "nameOrigin": "exporter-assigned"
+    },
+    "description": "发笔记文字与描边共用的语义别名。"
+  },
+  "theme.dark.surface": {
+    "type": "color",
+    "value": {
+      "colorSpace": "srgb",
+      "components": [
+        0.06131685525178909,
+        0.06131685525178909,
+        0.06131685525178909
+      ],
+      "alpha": 1
+    },
+    "source": {
+      "sourceKind": "derived-alias",
+      "sourceNodeIds": [
+        "5252:7475"
+      ],
+      "sourceProperty": "fills",
+      "nameOrigin": "exporter-assigned"
+    },
+    "description": "底栏背景的整理后语义别名。"
+  },
+  "theme.dark.foreground": {
+    "type": "color",
+    "value": {
+      "colorSpace": "srgb",
+      "components": [
+        1,
+        1,
+        1
+      ],
+      "alpha": 0.84
+    },
+    "source": {
+      "sourceKind": "derived-alias",
+      "sourceNodeIds": [
+        "5252:7535"
+      ],
+      "sourceProperty": "fills",
+      "nameOrigin": "exporter-assigned"
+    },
+    "description": "辅助文字和图标共用的语义别名。"
+  },
+  "theme.dark.publish-foreground": {
+    "type": "color",
+    "value": {
+      "colorSpace": "srgb",
+      "components": [
+        1,
+        1,
+        1
+      ],
+      "alpha": 1
+    },
+    "source": {
+      "sourceKind": "derived-alias",
+      "sourceNodeIds": [
+        "I5252:7540;12724:39603"
+      ],
+      "sourceProperty": "fills/strokes",
+      "nameOrigin": "exporter-assigned"
+    },
+    "description": "发笔记文字与描边共用的语义别名。"
+  }
+}

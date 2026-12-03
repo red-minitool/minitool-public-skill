@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>深红 · 自定义纯色</title>
+<link rel="stylesheet" href="../publish-bar/publish-bar.css">
+<link rel="stylesheet" href="demo.css">
+<script src="demo.js" defer></script>
+</head>
+<body class="demo-page demo-custom-red">
+<main class="demo-main"><div class="demo-poster"><span>你的年度封面</span><p>这一年<br>值得被记住</p></div><p class="demo-caption">#BE3636 为示例宿主底色，不是官方 Token</p><p class="demo-status" role="status" data-demo-status>样式示例，三个按钮仅记录点击，不执行平台操作。</p></main>
+<!-- 引入 publish-bar.css；icons/ 相对于放置片段的页面，按项目路径调整。 -->
+<footer class="minitool-publish-bar" aria-label="发布操作" data-publish-theme="dark">
+  <div class="minitool-publish-bar__actions">
+    <div class="minitool-publish-bar__secondary">
+      <button class="minitool-publish-bar__action" type="button" data-action="save">
+        <img src="../publish-bar/icons/save-dark.svg" width="24" height="24" alt="">
+        <span>保存本地</span>
+      </button>
+      <button class="minitool-publish-bar__action" type="button" data-action="upload">
+        <img src="../publish-bar/icons/upload-dark.svg" width="24" height="24" alt="">
+        <span>重新上传</span>
+      </button>
+    </div>
+    <button class="minitool-publish-bar__publish" type="button" data-action="publish"><span>发笔记</span></button>
+  </div>
+</footer>
+</body>
+</html>

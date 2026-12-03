@@ -1,0 +1,21 @@
+{
+  "name": "小工具官方底部组件 · 研发精简包",
+  "exportedDate": "2026-11-30",
+  "sourceUrl": "https://www.figma.com/design/owRG7yuFyf5HcMQF4mMIZW?node-id=5240-18463",
+  "tokenCount": 33,
+  "svgCount": 4,
+  "scope": "保存本地、重新上传、发笔记三个业务操作及56px操作区。",
+  "layoutBoundary": "业务组件不负责绘制系统区域；安全区由宿主接入层统一处理。",
+  "generationMethod": "Figma只读导出数据与原始SVG，经范围核查后精简。",
+  "files": {
+    "tokens.json": "带来源的业务token",
+    "tokens.resolved.json": "解析别名后的业务token",
+    "tokens.css": "由同一JSON生成的CSS变量",
+    "component.html": "仅三个业务按钮的结构片段",
+    "component.css": "仅业务按钮和操作区的样式",
+    "rules.json": "配色规则、接入边界和未定义项",
+    "sources.json": "只保留实际用到的来源节点、变量和图标映射",
+    "assets/icons/": "四个原始SVG",
+    "README.txt": "接入说明"
+  }
+}

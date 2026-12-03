@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>官方发布底栏 · 设计资产验收</title>
+<style>
+* { box-sizing: border-box; }
+body { margin: 0; padding: 32px 24px; color: #202833; background: #eff2f5; font: 14px/1.6 "PingFang SC", -apple-system, sans-serif; }
+main { max-width: 1180px; margin: auto; }
+header { margin-bottom: 24px; } h1 { font-size: 27px; margin: 6px 0; font-weight: 600; } header p { margin: 4px 0; color: #566473; }
+.tag { color: #687480; font-size: 12px; letter-spacing: 1px; }
+.samples { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 18px; }
+article { min-width: 0; background: white; border: 1px solid #dde3e9; border-radius: 12px; overflow: hidden; }
+article h2 { margin: 16px 18px 2px; font-size: 17px; } article p { margin: 0 18px 14px; color: #5d6b78; font-size: 12px; }
+iframe { display: block; width: 100%; height: 340px; border: 0; border-top: 1px solid #e3e7ec; }
+a { color: #295f86; } .more { margin-top: 22px; padding: 18px 20px; border: 1px solid #d9e0e7; border-radius: 12px; background: white; }
+.more p { margin: 4px 0; } code { font-size: 12px; } .footnote { color: #647281; font-size: 12px; margin-top: 20px; }
+</style></head><body><main>
+<header><span class="tag">MINITOOL / OFFICIAL PUBLISH BAR</span><h1>同一底栏，适配不同作品</h1><p>2026-11-30 设计资产 · 原始 SVG · 56px 业务区 · 描边发布按钮</p></header>
+<section class="samples" aria-label="三个样式接入示例">
+<article><h2>浅色 · 图片编辑</h2><p>黑色 80% 辅助操作 / 品牌红描边 · <a href="light.html">独立打开</a></p><iframe src="light.html" title="浅色发布底栏"></iframe></article>
+<article><h2>深色 · 年度诗篇</h2><p>白色 84% 辅助操作 / 纯白描边 · <a href="dark.html">独立打开</a></p><iframe src="dark.html" title="深色发布底栏"></iframe></article>
+<article><h2>深红 · 自定义纯色</h2><p>宿主示例底色 #BE3636 / 白色方案 · <a href="custom-red.html">独立打开</a></p><iframe src="custom-red.html" title="深红发布底栏"></iframe></article>
+</section>
+<section class="more"><p><a href="fixed.html">固定底栏与正文避让</a>：滚动到底、切换 0 / 34px 模拟安全区，核对完整覆盖高度。</p><p><a href="contrast-conflict.html">设计冲突反例</a>：#FF2442 + 白 84% 辅助操作约 2.97:1，未达到严格 &gt; 3.4:1。</p></section>
+<p class="footnote">卡片、作品内容与页面装饰仅为测试宿主；官方规范只约束底栏。按钮只记录 UI 动作；真实宿主、安全区与发布接口另行联调。</p>
+</main></body></html>
