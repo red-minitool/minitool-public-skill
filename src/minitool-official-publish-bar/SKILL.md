@@ -3,7 +3,7 @@ name: minitool-official-publish-bar
 description: >-
   为已有小红书小工具页面新增或整改官方底部发布 Bar，复用标准 HTML、局部样式和 SVG，适配保存本地、上传素材／重新上传、发笔记的样式、安全区与小工具 SDK 接线。用于创作发布类小工具的底栏适配，保留页面原有内容和业务流程。
 metadata:
-  version: "0.0.0"
+  version: "0.0.1"
 ---
 
 # 官方发布底栏适配

@@ -4,7 +4,7 @@ description: >-
   使用 MiniTool CLI 按用户意图发现、选择和管理小红书小工具 Skill，并为开发、改写、平台 API 接入和兼容性核对召回官方文档。按任务选择所需组合，检查并更新后再发现文档目录、按需读取正文；保留本地修改与明确的版本锁定。
 compatibility: MiniTool CLI with docs and skill commands; Node.js >=22.20.0 and Git for Skill installation.
 metadata:
-  version: "0.0.0"
+  version: "0.0.1"
 ---
 
 # MiniTool CLI 与官方文档召回

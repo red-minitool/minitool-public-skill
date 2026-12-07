@@ -1,5 +1,21 @@
 # Changelog
 
+## minitool-cli 0.0.1
+
+- Add the CLI foundation skill with skill discovery, scoped installation and updates, source/ref preservation, local-edit protection, and directory-first documentation recall.
+- Use the environment supplied by the user or project in command examples; include no private service locations.
+- Export the skill into the beta working tree; validation covers format and relative references, not end-to-end platform execution.
+
+## minitool-h5-builder 0.0.1
+
+- Establish the initial distribution baseline with the current H5 workflow, scoped documentation recall, and optional artifact tracing.
+- Preserve the existing project entry, build and publishing workflows, business configuration, and validation requirements.
+
+## minitool-official-publish-bar 0.0.1
+
+- Establish the initial distribution baseline with the current component, SDK integration, and client compatibility guidance.
+- Include this skill in normal discovery; preserve existing page structure and business behavior.
+
 ## minitool-official-publish-bar 0.2.0-beta.2
 
 - Replace the provisional official-listing-ui name with the platform component skill name.

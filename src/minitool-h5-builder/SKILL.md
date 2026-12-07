@@ -4,7 +4,7 @@ description: >-
   指导开发或改写小红书小工具的离线 H5，沿用项目现有工程。根据任务按需召回官方容器规则、平台 JS API、构建与性能专题；需要 ZIP 交付时复用现有构建链核验产物。适用于小工具首屏、资源、WebGL、Worker 和客户端兼容性问题。
 compatibility: MiniTool CLI with docs and skill commands; web access for current platform documentation.
 metadata:
-  version: "0.0.0"
+  version: "0.0.1"
 ---
 
 # 小红书小工具 H5 开发与改写
