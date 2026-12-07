@@ -2,14 +2,14 @@
 
 ## 只取组件需要的文件
 
-将 `assets/publish-bar/` 复制到项目资源目录：**一份 HTML 片段、一份 CSS、四张 SVG**。引用 `publish-bar.css`，把 `publish-bar.html` 放入页面；按最终页面／打包器位置调整 `icons/` 路径。
+按原工程接入 `assets/publish-bar/` 中必要的 HTML 片段、局部 CSS 和实际主题用到的 SVG。已有 React/Vue 组件时将片段融入现有模板，不向多入口工程额外复制一个可被构建器发现的 HTML 页面；只支持一种主题时无需复制另一组图标。按最终页面／打包器位置调整 `icons/` 路径，并确认原构建会收集这些资源。
 
 ```html
 <link rel="stylesheet" href="./publish-bar/publish-bar.css">
 <!-- 在此插入 publish-bar.html，img src 对应 ./publish-bar/icons/。 -->
 ```
 
-组件的类名与 CSS 变量限定在 `minitool-*` 命名空间，默认浅色；视觉片段无外部字体、图标、框架或业务 API 依赖；业务接线按下文单独完成。改成 JSX／Vue 模板时保留分组、按钮、尺寸和图标。已有相同底栏时只修正差异。
+组件的类名与 CSS 变量限定在 `minitool-*` 命名空间，默认浅色；视觉片段无外部字体、图标、框架或业务 API 依赖；业务接线按下文单独完成。改成 JSX／Vue 模板时保留分组、按钮、尺寸和图标。已有相同底栏时只修正差异。下方静态引用仅为示意，不替换项目已有入口或构建方式；规范 JSON、完整设计包和示例不是运行时依赖。
 
 ## 主题：一个值，同时切图文
 

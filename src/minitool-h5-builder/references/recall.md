@@ -11,7 +11,7 @@ redminitool docs get h5.rewrite h5.compat resource-rules h5.zip --json
 redminitool docs get api.call api.client-version api.save-image --json
 ```
 
-已知专题时可直接 `docs get`。不清楚要调用哪个 API 时先读 `api.index`，再按对应专题核对签名、版本、权限、错误码和降级。
+每个新任务先执行并阅读 `docs topics --json`，也可先用 `docs index --json` 阅读 llms.txt，再从真实目录确定专题并读取正文。同一任务已读目录后，后续可直接补读相关专题；CLI 在 `docs get` 内部请求 topics.json 不算 Agent 已先读目录。不清楚要调用哪个 API 时从目录选择 `api.index`，再按对应专题核对签名、版本、权限、错误码和降级。
 
 
 
