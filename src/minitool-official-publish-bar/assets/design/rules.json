@@ -1,0 +1,160 @@
+{
+  "sourceUrl": "https://www.figma.com/design/owRG7yuFyf5HcMQF4mMIZW?node-id=5240-18463",
+  "exportedDate": "2026-11-30",
+  "scope": "official-bottom-action-bar",
+  "status": "已观察的设计规则快照；未定义项单列，不代替产品定案。",
+  "background": {
+    "allowedTypes": [
+      "solid"
+    ],
+    "customizable": true,
+    "sourceNodeIds": [
+      "5240:19223"
+    ]
+  },
+  "contrast": {
+    "operator": ">",
+    "minimumRatio": 3.4,
+    "appliesTo": [
+      "button-text",
+      "button-icons",
+      "button-outline"
+    ],
+    "compareUnroundedRatio": true,
+    "compositeAlphaBeforeComparison": true,
+    "standard": "当前设计自定义阈值；不等同于 WCAG AA 合规声明。",
+    "sourceNodeIds": [
+      "5240:22555",
+      "5240:22554"
+    ]
+  },
+  "auxiliaryActions": {
+    "labels": [
+      "保存本地",
+      "重新上传"
+    ],
+    "switchTextAndIconTogether": true,
+    "lightForeground": "{color.ink-light}",
+    "darkForeground": "{color.ink-dark}",
+    "sharedFigmaVariable": "Labels/Title",
+    "sourceNodeIds": [
+      "5240:19226",
+      "5240:19227"
+    ]
+  },
+  "publishAction": {
+    "label": "发笔记",
+    "defaultForeground": "{color.brand-red}",
+    "defaultOutline": "{color.brand-red}",
+    "darkOrNearRedPreference": "{color.white}",
+    "synchronizeTextAndOutline": true,
+    "fallbackFromFinalCheck": "首选颜色不达标时，使用黑／白中对比度更高的一色兜底。",
+    "sourceNodeIds": [
+      "5240:22556",
+      "5240:20325",
+      "5240:22554"
+    ]
+  },
+  "nearRedSuggestion": {
+    "mandatory": false,
+    "colorModel": "HSV",
+    "hueDegrees": {
+      "anyOf": [
+        {
+          "operator": ">=",
+          "value": 340
+        },
+        {
+          "operator": "<=",
+          "value": 10
+        }
+      ]
+    },
+    "andSaturation": {
+      "operator": ">=",
+      "value": 0.5
+    },
+    "purpose": "用于优先尝试白色方案；仍须通过实际对比度校验。",
+    "sourceNodeIds": [
+      "5240:22553"
+    ]
+  },
+  "runtimeAdaptation": {
+    "containerWidth": "由宿主可用宽度决定，布局采用space-between，不固定左右两组的剩余空白。",
+    "businessHeight": "业务操作区高度56px。",
+    "safeArea": "由宿主统一负责底部安全区；宿主尚未处理时，接入层使用实际设备安全区，例如Web的env(safe-area-inset-bottom, 0px)。",
+    "avoidDoubleInsets": "宿主已预留安全区时，业务组件不要重复添加底部留白。",
+    "systemIndicator": "系统手势条由操作系统显示，不在本业务组件内绘制。",
+    "status": "根据组件边界整理的接入建议，区别于源设计文字中的产品规则。"
+  },
+  "undefined": [
+    {
+      "id": "interaction-states",
+      "item": "按下、禁用、加载、键盘焦点等状态",
+      "status": "未在本组件规范定义，未生成状态 token。"
+    },
+    {
+      "id": "dark-threshold",
+      "item": "深色背景的明确判定阈值",
+      "status": "源文字仅描述深色；不可擅自固化亮度分界。"
+    },
+    {
+      "id": "deep-red",
+      "item": "加深红色的固定色值或算法",
+      "status": "当前没有经确认的深红 token。"
+    },
+    {
+      "id": "candidate-order",
+      "item": "加深红色与黑白兜底之间的完整候选顺序",
+      "status": "最终黑白兜底已记载，中间调整步骤未完全定义。"
+    },
+    {
+      "id": "hit-target",
+      "item": "按钮点击热区与最窄支持宽度",
+      "status": "节点可视尺寸不等于热区；最窄屏幕行为仍需确定。"
+    },
+    {
+      "id": "business-api",
+      "item": "保存、上传、发布的宿主接口",
+      "status": "素材包不绑定业务 API。"
+    }
+  ],
+  "sourceText": [
+    {
+      "id": "5240:19227",
+      "text": "｜ 当底色为深色时，「保存本地」「重新上传」按钮应选用 dark（#FFFFFF 84%） 模式"
+    },
+    {
+      "id": "5240:20325",
+      "text": "｜ 当底色为近红色或深色时，若「发笔记」按钮不满足对比度，则使用白色线框"
+    },
+    {
+      "id": "5240:19223",
+      "text": "｜ 官方组件底色支持自定义，仅限纯色，不支持渐变或图案"
+    },
+    {
+      "id": "5240:19226",
+      "text": "｜ 「保存本地」「重新上传」：根据实际底色深浅，统一切换黑／白图标及文字。"
+    },
+    {
+      "id": "5240:22556",
+      "text": "｜ 「发笔记」：默认使用红色（#FF2442）文字及描边；深色或近红色底色下，优先使用白色。"
+    },
+    {
+      "id": "5240:22555",
+      "text": "｜ 对比度：按钮文字、图标及描边与底色的对比度须 > 3.4:1。未达标时加深红色或切换黑／白配色，直至达标。"
+    },
+    {
+      "id": "5240:18471",
+      "text": "官方组件规范"
+    },
+    {
+      "id": "5240:22553",
+      "text": "*近红识别：\n建议采用 HSV 色相 H ≥ 340° 或 H ≤ 10°，且饱和度 S ≥ 50%。此范围属于设计建议，用于触发白色方案。"
+    },
+    {
+      "id": "5240:22554",
+      "text": "最终校验：\n所有文字、图标及按钮描边与背景的对比度均须 > 3.4:1。首选颜色不达标时，使用黑／白中对比度更高的一色兜底"
+    }
+  ]
+}

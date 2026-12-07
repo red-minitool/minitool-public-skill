@@ -1,0 +1,85 @@
+/* Business actions only. The host owns bottom safe-area spacing. */
+.tool-bar {
+  width: 100%;
+  box-sizing: border-box;
+  background: var(--tool-surface);
+  color: var(--tool-foreground);
+  font-synthesis: none;
+}
+.tool-bar *, .tool-bar *::before, .tool-bar *::after { box-sizing: border-box; }
+.tool-bar__actions {
+  height: var(--tool-layout-bar-height);
+  padding: var(--tool-layout-padding-top) var(--tool-layout-padding-right) var(--tool-layout-padding-bottom) var(--tool-layout-padding-left);
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+}
+.tool-bar__secondary {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--tool-layout-left-actions-gap);
+}
+.tool-action {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  gap: var(--tool-layout-icon-label-gap);
+  width: var(--tool-control-auxiliary-width);
+  height: var(--tool-layout-content-height);
+  padding: 0;
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--tool-foreground);
+  appearance: none;
+  font-family: var(--tool-typography-auxiliary-font-family), -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: var(--tool-typography-auxiliary-font-size);
+  font-weight: var(--tool-typography-auxiliary-font-weight);
+  line-height: var(--tool-typography-auxiliary-line-height);
+  letter-spacing: var(--tool-typography-auxiliary-letter-spacing);
+  text-align: center;
+  white-space: nowrap;
+}
+.tool-action img {
+  display: block;
+  flex: none;
+  width: var(--tool-control-icon-size);
+  height: var(--tool-control-icon-size);
+  /* Original SVG carries its own 80%/84% alpha. Do not add opacity here. */
+}
+.tool-action span { display: block; }
+.tool-publish {
+  position: relative;
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: var(--tool-control-publish-width);
+  height: var(--tool-control-publish-height);
+  padding: var(--tool-control-publish-padding-top) var(--tool-control-publish-padding-right) var(--tool-control-publish-padding-bottom) var(--tool-control-publish-padding-left);
+  border: 0;
+  border-radius: var(--tool-control-publish-radius);
+  margin: 0;
+  background: transparent;
+  color: var(--tool-publish-foreground);
+  appearance: none;
+  font-family: var(--tool-typography-publish-font-family), -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: var(--tool-typography-publish-font-size);
+  font-weight: var(--tool-typography-publish-font-weight);
+  line-height: var(--tool-typography-publish-line-height);
+  letter-spacing: var(--tool-typography-publish-letter-spacing);
+  white-space: nowrap;
+}
+.tool-publish::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border: var(--tool-control-publish-border-width) solid currentColor;
+  border-radius: inherit;
+  pointer-events: none;
+}
+.tool-publish span { flex: none; }

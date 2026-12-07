@@ -1,0 +1,301 @@
+{
+  "sourceUrl": "https://www.figma.com/design/owRG7yuFyf5HcMQF4mMIZW?node-id=5240-18463",
+  "sectionId": "5240:18463",
+  "componentId": "5252:7547",
+  "tokenSourceNodes": [
+    {
+      "id": "5252:7433",
+      "name": "Frame 2147261762",
+      "type": "FRAME",
+      "height": 56,
+      "fills": [
+        {
+          "type": "SOLID",
+          "visible": true,
+          "opacity": 1,
+          "blendMode": "NORMAL",
+          "color": {
+            "r": 0.95686274766922,
+            "g": 0.95686274766922,
+            "b": 0.95686274766922
+          },
+          "boundVariables": {}
+        }
+      ],
+      "paddingLeft": 24,
+      "paddingRight": 16,
+      "paddingTop": 7,
+      "paddingBottom": 6
+    },
+    {
+      "id": "5252:7434",
+      "name": "Frame 2147261761",
+      "type": "FRAME",
+      "height": 43
+    },
+    {
+      "id": "5252:7435",
+      "name": "Frame 2147261760",
+      "type": "FRAME",
+      "itemSpacing": 14
+    },
+    {
+      "id": "5252:7436",
+      "name": "Frame 2147261759",
+      "type": "FRAME",
+      "width": 48,
+      "itemSpacing": 5
+    },
+    {
+      "id": "5252:7437",
+      "name": "download_b",
+      "type": "INSTANCE",
+      "width": 24
+    },
+    {
+      "id": "5252:7438",
+      "name": "保存本地",
+      "type": "TEXT",
+      "fills": [
+        {
+          "type": "SOLID",
+          "visible": true,
+          "opacity": 0.800000011920929,
+          "blendMode": "NORMAL",
+          "color": {
+            "r": 0,
+            "g": 0,
+            "b": 0
+          },
+          "boundVariables": {
+            "color": {
+              "type": "VARIABLE_ALIAS",
+              "id": "VariableID:a8a262ec0fbb356eb493029d0efc3f8cbee66dfe/14400:959"
+            }
+          }
+        }
+      ],
+      "fontSize": 12,
+      "fontName": {
+        "family": "PingFang SC",
+        "style": "Regular"
+      },
+      "fontWeight": 400,
+      "lineHeight": {
+        "unit": "PIXELS",
+        "value": 14
+      },
+      "letterSpacing": {
+        "unit": "PIXELS",
+        "value": 0
+      }
+    },
+    {
+      "id": "5252:7443",
+      "name": "Button",
+      "type": "INSTANCE",
+      "width": 116,
+      "height": 40,
+      "paddingLeft": 16,
+      "paddingRight": 20,
+      "paddingTop": 9,
+      "paddingBottom": 9
+    },
+    {
+      "id": "I5252:7443;12724:39603",
+      "name": "Label",
+      "type": "TEXT",
+      "fills": [
+        {
+          "type": "SOLID",
+          "visible": true,
+          "opacity": 1,
+          "blendMode": "NORMAL",
+          "color": {
+            "r": 1,
+            "g": 0.1411764770746231,
+            "b": 0.25882354378700256
+          },
+          "boundVariables": {}
+        }
+      ],
+      "strokes": [],
+      "fontSize": 16,
+      "fontName": {
+        "family": "PingFang SC",
+        "style": "Medium"
+      },
+      "fontWeight": 500,
+      "lineHeight": {
+        "unit": "PIXELS",
+        "value": 24
+      },
+      "letterSpacing": {
+        "unit": "PIXELS",
+        "value": 0
+      }
+    },
+    {
+      "id": "I5252:7443;15699:40675",
+      "name": "bg",
+      "type": "RECTANGLE",
+      "strokeWeight": 0.5,
+      "cornerRadius": 1000
+    },
+    {
+      "id": "5252:7475",
+      "name": "Frame 2147261762",
+      "type": "FRAME",
+      "fills": [
+        {
+          "type": "SOLID",
+          "visible": true,
+          "opacity": 1,
+          "blendMode": "NORMAL",
+          "color": {
+            "r": 0.06131685525178909,
+            "g": 0.06131685525178909,
+            "b": 0.06131685525178909
+          },
+          "boundVariables": {}
+        }
+      ]
+    },
+    {
+      "id": "5252:7535",
+      "name": "保存本地",
+      "type": "TEXT",
+      "fills": [
+        {
+          "type": "SOLID",
+          "visible": true,
+          "opacity": 0.8399999737739563,
+          "blendMode": "NORMAL",
+          "color": {
+            "r": 1,
+            "g": 1,
+            "b": 1
+          },
+          "boundVariables": {
+            "color": {
+              "type": "VARIABLE_ALIAS",
+              "id": "VariableID:a8a262ec0fbb356eb493029d0efc3f8cbee66dfe/14400:959"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "I5252:7540;12724:39603",
+      "name": "Label",
+      "type": "TEXT",
+      "fills": [
+        {
+          "type": "SOLID",
+          "visible": true,
+          "opacity": 1,
+          "blendMode": "NORMAL",
+          "color": {
+            "r": 1,
+            "g": 1,
+            "b": 1
+          },
+          "boundVariables": {
+            "color": {
+              "type": "VARIABLE_ALIAS",
+              "id": "VariableID:30bb58606bc9e7f86c27cc487bb6cff3bd99519d/14400:954"
+            }
+          }
+        }
+      ],
+      "strokes": []
+    }
+  ],
+  "nativeVariable": {
+    "id": "VariableID:a8a262ec0fbb356eb493029d0efc3f8cbee66dfe/14400:959",
+    "name": "Labels/Title",
+    "description": "一级标题",
+    "resolvedType": "COLOR",
+    "remote": true,
+    "collection": {
+      "id": "VariableCollectionId:c085847e3df1f0efe8806a8c1c9f58d583091dff/14400:953",
+      "name": "ReDs 2.2 [Color]",
+      "modes": [
+        {
+          "name": "Light",
+          "modeId": "9307:2"
+        },
+        {
+          "name": "Dark",
+          "modeId": "9307:3"
+        }
+      ]
+    },
+    "valuesByMode": {
+      "9307:2": {
+        "r": 0,
+        "g": 0,
+        "b": 0,
+        "a": 0.800000011920929
+      },
+      "9307:3": {
+        "r": 1,
+        "g": 1,
+        "b": 1,
+        "a": 0.8399999737739563
+      }
+    },
+    "resolvedLight": {
+      "value": {
+        "r": 0,
+        "g": 0,
+        "b": 0,
+        "a": 0.800000011920929
+      },
+      "resolvedType": "COLOR"
+    },
+    "resolvedDark": {
+      "value": {
+        "r": 1,
+        "g": 1,
+        "b": 1,
+        "a": 0.8399999737739563
+      },
+      "resolvedType": "COLOR"
+    }
+  },
+  "icons": [
+    {
+      "file": "assets/icons/save-light.svg",
+      "nodeId": "5252:7437",
+      "figmaName": "download_b",
+      "width": 24,
+      "height": 24,
+      "theme": "light"
+    },
+    {
+      "file": "assets/icons/upload-light.svg",
+      "nodeId": "5252:7441",
+      "figmaName": "arrow_down_m",
+      "width": 24,
+      "height": 24,
+      "theme": "light"
+    },
+    {
+      "file": "assets/icons/save-dark.svg",
+      "nodeId": "5252:7534",
+      "figmaName": "download_b",
+      "width": 24,
+      "height": 24,
+      "theme": "dark"
+    },
+    {
+      "file": "assets/icons/upload-dark.svg",
+      "nodeId": "5252:7538",
+      "figmaName": "arrow_down_m",
+      "width": 24,
+      "height": 24,
+      "theme": "dark"
+    }
+  ]
+}

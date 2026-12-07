@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>固定底栏 · 安全区与正文避让</title>
+<link rel="stylesheet" href="../publish-bar/publish-bar.css">
+<link rel="stylesheet" href="demo.css">
+<script src="demo.js" defer></script>
+</head>
+<body class="demo-fixed">
+<main class="editor-content">
+  <h1>固定底栏验收</h1>
+  <p>业务区 56px；模拟 inset 仅供测试，实际接入由宿主统一处理。</p>
+  <button class="demo-control" type="button" id="toggle-safe-area" aria-pressed="false">模拟安全区：0px</button>
+  <p class="demo-status" role="status" data-demo-status>滚动到底，确认末项不被遮挡。</p>
+  <section class="demo-content-block"><h2>作品预览</h2><p>这里代表原有作品区域。底栏不进入作品导出。</p></section>
+  <section class="demo-content-block"><h2>编辑设置</h2><label>作品标题 <input value="我的年度诗篇"></label></section>
+  <section class="demo-content-block"><h2>内容编辑</h2><p>原始正文和滚动行为保留，底部只增加真实覆盖高度。</p></section>
+  <button class="demo-control" type="button" id="last-editor-control">最后一个编辑控件</button>
+</main>
+<!-- 引入 publish-bar.css；icons/ 相对于放置片段的页面，按项目路径调整。 -->
+<footer class="minitool-publish-bar publish-dock" aria-label="发布操作" data-publish-theme="light">
+  <div class="minitool-publish-bar__actions">
+    <div class="minitool-publish-bar__secondary">
+      <button class="minitool-publish-bar__action" type="button" data-action="save">
+        <img src="../publish-bar/icons/save-light.svg" width="24" height="24" alt="">
+        <span>保存本地</span>
+      </button>
+      <button class="minitool-publish-bar__action" type="button" data-action="upload">
+        <img src="../publish-bar/icons/upload-light.svg" width="24" height="24" alt="">
+        <span>重新上传</span>
+      </button>
+    </div>
+    <button class="minitool-publish-bar__publish" type="button" data-action="publish"><span>发笔记</span></button>
+  </div>
+</footer>
+</body>
+</html>
