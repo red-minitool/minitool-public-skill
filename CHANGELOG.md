@@ -1,5 +1,10 @@
 # Changelog
 
+## minitool-cli 0.0.2-beta.2
+
+- Document automatic fallback to skills-cn when a public GitHub repository is unreachable and how to select the transport explicitly while keeping the original repository, ref, and skill selection.
+- Clarify direct access for private repositories, SSH, and other Git hosts. Authentication errors, missing refs, and local edits retain their existing handling.
+
 ## minitool-cli 0.0.1
 
 - Add the CLI foundation skill with skill discovery, scoped installation and updates, source/ref preservation, local-edit protection, and directory-first documentation recall.
