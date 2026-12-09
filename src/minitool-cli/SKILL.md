@@ -4,7 +4,7 @@ description: >-
   使用 MiniTool CLI 按用户意图发现、选择和管理小红书小工具 Skill，并为开发、改写、平台 API 接入和兼容性核对召回官方文档。按任务选择所需组合，检查并更新后再发现文档目录、按需读取正文；保留本地修改与明确的版本锁定。
 compatibility: MiniTool CLI with docs and skill commands; Node.js >=22.20.0 and Git for Skill installation.
 metadata:
-  version: "0.0.1"
+  version: "0.0.2-beta.2"
 ---
 
 # MiniTool CLI 与官方文档召回
@@ -21,6 +21,8 @@ Skill 是开发者代码的改写指引，不是项目构建器。`setup` 在授
 2. 任务未指定 Skill 组合、用户要求寻找合适能力，或新需求超出现有组合时，按下方流程执行 `skill list` 并阅读描述，匹配所需 Skill，形成对应的接入命令。用户已明确指定的安装名单与来源优先。
 3. 普通开发、改写或能力咨询任务按 [Skill 检查与更新](references/skill-updates.md) 检查选定组合，满足条件时更新，再重新读取本 Skill 及更新过的业务 Skill。缺少的项在用户授权的开发或接入范围内先补齐安装；默认尽量使用当前跟踪分支的最新可用内容，不把“已经安装”当作无需更新。
 4. 读取本次任务需要的已安装业务 Skill，按其职责组合应用。涉及功能实现或平台能力结论前，执行下方的“先发现、再读取”。只做 CLI 安装或 Skill 版本管理时不必拉取无关 API 文档。
+
+公开 GitHub Skill 默认先直连，CLI 确认网络不可达时自动通过 skills-cn 重试一次。已确认当前网络无法直连时，保留原口令的仓库、ref 和 Skill 组合，按[命令与回执](references/commands.md)选择 `--github-transport skills-cn`。私有仓库使用 `direct`。遇到权限、ref、Skill 内容或本地修改错误，报告原错误；旧 CLI 先用子命令的 `--help` 核对参数支持。
 
 ## 按用户意图发现并选择 Skill
 

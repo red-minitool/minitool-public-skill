@@ -38,9 +38,17 @@ redminitool skill list --json
 redminitool skill list --source '<本次约定的Git来源及ref>' --json
 ```
 
-当前 `list` 只有 `--source` 子命令参数，`--json` 为 CLI 全局参数；没有关键词查询参数。Agent 根据返回内容匹配意图，不编造 `--query`、`--search` 或 `list --project`。实际参数以当前版本 `skill list --help` 为准。
+当前 `list` 支持 `--source` 与 `--github-transport`，`--json` 为 CLI 全局参数；没有关键词查询参数。Agent 根据返回内容匹配意图，不编造 `--query`、`--search` 或 `list --project`。实际参数以当前版本 `skill list --help` 为准。
 
 来源解析顺序是 `--source` → `REDMINITOOL_SKILL_SOURCE` → CLI 默认维护仓库；`list` 不读取项目 skills-lock.json 来决定来源。已有项目应从原口令或锁记录取得 source/sourceUrl 及 ref 后显式传入；多个来源分别查询。npm registry 和文档 `--env` 不决定 Skill Git 来源。
+
+公开 GitHub 仓库的 `setup`、`skill list/install/check/update` 默认使用 `auto`。让 CLI 先直连；遇到 DNS 解析、连接失败或超时会自动通过 skills-cn 的 Git 代理重试一次。如果已经确认项目网络无法直连，可对原命令指定通道，例如：
+
+```sh
+redminitool skill list --source 'https://github.com/red-minitool/minitool-public-skill.git#beta' --github-transport skills-cn --json
+```
+
+示例中的仓库及 ref 以本次口令为准。检查或更新已安装组合时只加通道参数，沿用锁记录。私有 GitHub 仓库使用 `--github-transport direct`。SSH 地址及其他 Git 托管平台的仓库沿用直连。自动重试仍失败时报告两条通道的实际错误。鉴权失败、缺少 ref 或 Skill 等错误按原原因处理。
 
 核对真实退出码和 `ok=true`，读取以下字段：
 
