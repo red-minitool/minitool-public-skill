@@ -4,7 +4,7 @@ description: >-
   使用 MiniTool CLI 按用户意图发现、选择和管理小红书小工具 Skill，并为开发、改写、平台 API 接入和兼容性核对召回官方文档。按任务选择所需组合，检查并更新后再发现文档目录、按需读取正文；保留本地修改与明确的版本锁定。
 compatibility: MiniTool CLI with docs and skill commands; Node.js >=22.20.0 and Git for Skill installation.
 metadata:
-  version: "0.0.2-beta.2"
+  version: "0.0.2"
 ---
 
 # MiniTool CLI 与官方文档召回
@@ -61,7 +61,7 @@ redminitool docs topics --env '<本次约定环境>' --json
 
 也可先执行 `redminitool docs index --env '<本次约定环境>' --json` 阅读 llms.txt。它是 Agent 的发现入口，不是只给人看的导航；若其中没有 CLI 专题 ID，再读取 topics 取得映射，不猜测 ID。只有网页读取工具时，从已核验官方站点的 llms.txt 或专题目录选择链接，读取相应 Markdown 正文。
 
-从真实目录的说明、文档标题和链接选择当前任务相关专题，然后调用：
+根据目录说明和文档标题选择相关专题。取 `docs topics --json` 回执中 `data.topics` 的键作为专题 ID；该专题下的 `documents[].slug` 标识单篇文档。用专题 ID 调用：
 
 ```sh
 redminitool docs get <目录中实际存在的专题ID> --env '<本次约定环境>' --json
@@ -71,7 +71,8 @@ redminitool docs get <目录中实际存在的专题ID> --env '<本次约定环�
 - 不清楚 API 名称时，从目录选择 API 总览，再读取具体 API、通用调用约定和版本兼容章节。不要只凭 Skill 中的旧示例或已有记忆直接实现。
 - 正文核对参数、返回值、最低客户端版本、权限、失败和降级条件；只批量拉取当前任务需要的章节，不下载整站。
 - 同一任务、同一站点可复用已经读过的目录与正文；出现新需求时按目录补读。换环境或开始新任务时重新发现。
-- 目录或正文读取失败时报告真实命令、退出码和错误，不声称已核验。测评禁止回退时停止；普通任务仅在业务 Skill 明确允许时采用基础降级，并列出未核验项。
+- 首次 `docs get` 返回 `DOCS_TOPIC_NOT_FOUND` 时，保留错误回执，在同一环境重新执行 `redminitool docs topics --json` 读取 topics.json。用目录中实际匹配的专题键纠正参数，再调用一次 `docs get`。取回非空正文后继续任务；目录没有匹配项或纠正后仍失败时，报告实际结果。任务明确限制重试时，遵循该限制。
+- 目录读取失败、正文为空或遇到其他错误时，报告真实命令与回执。按任务约定处理服务不可用或降级，并列出未核验项。
 
 ## 交付证据
 
