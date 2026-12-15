@@ -7,9 +7,12 @@
 通过当前项目的官方文档入口获取目录，再按实际目录读取 `api.call`、`api.client-version`、`api.save-image`、`api.post-note`，需要文件转换时加读 `api.temp-file`，需要浏览器选材时读 `media`。CLI 示例以项目实际环境替换 `<环境>`：
 
 ```sh
-redminitool docs topics --env <环境> --json
-redminitool docs get api.call api.client-version api.save-image api.post-note api.temp-file media --env <环境> --json
+redminitool docs topics --env '<环境>' --json
+# 例如核对浏览器选材时，若目录中有 media 专题
+redminitool docs get media --env '<环境>' --json
 ```
+
+若 `docs get` 返回 `DOCS_TOPIC_NOT_FOUND`，用同一环境的 `docs topics --json` 重读目录，选择与当前动作相符的 `data.topics` 键，再取一次正文。此步骤只读取文档，无需触发保存、选材或发笔记操作。
 
 不要猜测未收录的专题 ID。`chooseMedia` 尚无独立专题时，核对项目实际 SDK 的公开契约或用户提供的官方资料。这里的接入摘要于 2026-12-02 对照 SDK 的 `src/sdk.ts`、`src/apis/chooseMedia.ts`、`src/apis/saveImageToPhotosAlbum.ts`、`src/apis/postNote.ts` 及对应 schema 核验；不是整个 SDK 手册或宿主支持声明。资料冲突时先核对实际 SDK／客户端契约，不凭方法名补协议。
 
@@ -19,7 +22,7 @@ redminitool docs get api.call api.client-version api.save-image api.post-note ap
 
 ## 保存本地 → saveImageToPhotosAlbum
 
-1. 用户点击后，按原业务允许条件导出**当前作品**的图片，不是原始上传素材，也不是包含底栏的整个页面截图。
+1. 用户点击「保存本地」后，按原业务允许条件导出**当前作品**的图片，排除底栏。直接在按钮的 `click` 回调里调用保存 API。可以复用导出、校验和错误处理函数，避免把相册写入放进跨文件分发、`actions[action]()` 或 `run('save', task)` 的任务回调，静态检测可能无法关联到用户点击（`JS-MEDIA-001`）。
 2. 调用 `window.xhs.miniTool.saveImageToPhotosAlbum({ filePath })`。`filePath` 是有效本地图片路径或完整的 `data:image/...;base64,...`；不能直接传 `http(s)://` 网络图片或浏览器 `blob:` URL。Canvas 可用当前作品画布的 `toDataURL('image/png')`；大图可按已确认的 `writeTempFile({ data })` 契约先转临时文件。
 3. 处理真实成功、取消与失败。首次可能弹相册授权；取消／拒绝／失败保留作品并反馈，能力缺失或不支持明确提示，不把下载链接、Toast 或 mock 当作保存成功。
 
@@ -53,9 +56,28 @@ redminitool docs get api.call api.client-version api.save-image api.post-note ap
 增加业务适配函数 `app.getClientVersion()`，同步返回按上述文档校验并去掉编译序号的缓存值（如 `9590`），未就绪或读取失败返回 `null`。这不是 SDK 方法；先完成异步预取，再连接按钮，仍要保留版本未知时的处理。`feedback('upload', 'version-unknown')` 应明确提示无法确认版本，不能显示选材成功。
 
 ```js
-function createPublishActions(getMiniTool, app) {
+function bindPublishActions(saveButton, getMiniTool, app) {
   var busy = false;
   var fileFallbackAllowed = false;
+
+  if (saveButton) {
+    saveButton.addEventListener('click', async function () {
+      if (busy || !app.canRun('save')) return;
+      busy = true;
+      try {
+        var api = requireMethod('saveImageToPhotosAlbum');
+        var path = await imagePath();
+        if (!app.canRun('save')) return;
+        await api.saveImageToPhotosAlbum({ filePath: path });
+        app.feedback('save', 'saved');
+      } catch (error) {
+        reportFailure('save', error);
+      } finally {
+        busy = false;
+      }
+    });
+  }
+
   function syncLabel() {
     app.setUploadLabel(app.hasMedia() ? '重新上传' : '上传素材');
   }
@@ -66,16 +88,19 @@ function createPublishActions(getMiniTool, app) {
     }
     return api;
   }
+  function reportFailure(action, error) {
+    var status = error && error.errCode === 10102 ? 'cancelled' :
+      error && error.errCode === 10002 ? 'unsupported' : 'failed';
+    app.feedback(action, status, error);
+    return { status: status, error: error };
+  }
   async function run(action, task) {
     if (busy || !app.canRun(action)) return { status: 'blocked' };
     busy = true;
     try {
       return await task();
     } catch (error) {
-      var status = error && error.errCode === 10102 ? 'cancelled' :
-        error && error.errCode === 10002 ? 'unsupported' : 'failed';
-      app.feedback(action, status, error);
-      return { status: status, error: error };
+      return reportFailure(action, error);
     } finally {
       busy = false;
     }
@@ -96,16 +121,6 @@ function createPublishActions(getMiniTool, app) {
   }
   return {
     syncLabel: syncLabel,
-    save: function () {
-      return run('save', async function () {
-        var api = requireMethod('saveImageToPhotosAlbum');
-        var path = await imagePath();
-        if (!app.canRun('save')) return { status: 'blocked' };
-        await api.saveImageToPhotosAlbum({ filePath: path });
-        app.feedback('save', 'saved');
-        return { status: 'saved' };
-      });
-    },
     select: function () {
       if (busy || !app.canRun('upload')) return Promise.resolve({ status: 'blocked' });
       var api = getMiniTool();
@@ -156,12 +171,15 @@ function createPublishActions(getMiniTool, app) {
 }
 ```
 
-在 SDK 准备好后，用实际命名空间创建上述动作对象；把 `save/select/publish` 对接三个已有事件入口，每项只绑定一次。按钮禁用与 handler 内的 `canRun` 保持一致。初始调用 `syncLabel()`；作品被其他业务入口更新时也通过既有渲染流程同步文案。示例的 `busy` 只防动作并发，不能替代登录、授权或作品版本校验。
+在 SDK 准备好后，用实际命名空间绑定上述动作：保存已在上面绑定，把 `select/publish` 对接对应事件入口，每项只绑定一次。按钮禁用与 handler 内的 `canRun` 保持一致。初始调用 `syncLabel()`；作品被其他业务入口更新时也通过既有渲染流程同步文案。示例的 `busy` 只防动作并发，不能替代登录、授权或作品版本校验。
 
 ```js
-var actions = createPublishActions(function () {
+var saveButton = document.querySelector('[data-action="save"]');
+var actions = bindPublishActions(saveButton, function () {
   return window.xhs && window.xhs.miniTool;
 }, app);
+document.querySelector('[data-action="upload"]').addEventListener('click', actions.select);
+document.querySelector('[data-action="publish"]').addEventListener('click', actions.publish);
 // fileInput 为项目已有的 <input type="file" accept="image/*">，示例只处理单张图片。
 // app.openFileInput：先清空 fileInput.value，再在原始点击中调用 fileInput.click()。
 // app.showFileFallback：提示用户再次点击同一选材入口；select 会在同步点击中打开文件选择器。

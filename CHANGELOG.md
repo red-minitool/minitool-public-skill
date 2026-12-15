@@ -1,5 +1,13 @@
 # Changelog
 
+## minitool-official-publish-bar 0.0.3
+
+- Call `saveImageToPhotosAlbum` directly inside the save button `click` handler so static user-gesture checks (`JS-MEDIA-001`) pass without generic task-dispatch wrappers.
+
+## minitool-cli 0.0.2 / minitool-h5-builder 0.0.2
+
+- Use structured topic keys from the current documentation directory for `docs get`, and re-read the directory on the same site to correct invalid topic IDs on `DOCS_TOPIC_NOT_FOUND`.
+
 ## minitool-cli 0.0.2-beta.2
 
 - Document automatic fallback to skills-cn when a public GitHub repository is unreachable and how to select the transport explicitly while keeping the original repository, ref, and skill selection.

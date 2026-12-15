@@ -14,7 +14,7 @@
 
 在线章节使用 [召回命令](recall.md)。`docs get --json` 回显实际正文修订号，可作为交付引用。
 
-Skill 在独立的 `minitool-public-skill` 仓库维护，通过 Vercel Skills 的 Git 链路独立更新。使用支持 Git 下发的 CLI 时，运行 `redminitool skill install --source https://github.com/red-minitool/minitool-public-skill.git#beta --agent codex --json` 安装，再用 `redminitool skill check --json` 检查、`redminitool skill update --json` 更新。Git 来源、ref、目录和内容摘要由 Vercel Skills 写入 `skills-lock.json`；已有安装沿用该记录，无需为 Skill 内容更新重新发布 CLI。
+Skill 在独立的 `minitool-public-skill` 仓库维护，通过 Vercel Skills 的 Git 链路独立更新。使用支持 Git 下发的 CLI 时，运行 `redminitool skill install --source https://github.com/red-minitool/minitool-public-skill.git#main --agent codex --json` 安装，再用 `redminitool skill check --json` 检查、`redminitool skill update --json` 更新。Git 来源、ref、目录和内容摘要由 Vercel Skills 写入 `skills-lock.json`；已有安装沿用该记录，无需为 Skill 内容更新重新发布 CLI。
 
 安装时可用 `--source <git-url>#<ref>` 指定可访问的 Git 来源及分支或标签，也可设置 `REDMINITOOL_SKILL_SOURCE`。CLI 的 npm 内外源只控制 CLI 包及依赖的下载，不控制 Skill Git 来源。
 

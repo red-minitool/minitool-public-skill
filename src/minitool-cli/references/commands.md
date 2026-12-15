@@ -45,7 +45,7 @@ redminitool skill list --source '<本次约定的Git来源及ref>' --json
 公开 GitHub 仓库的 `setup`、`skill list/install/check/update` 默认使用 `auto`。让 CLI 先直连；遇到 DNS 解析、连接失败或超时会自动通过 skills-cn 的 Git 代理重试一次。如果已经确认项目网络无法直连，可对原命令指定通道，例如：
 
 ```sh
-redminitool skill list --source 'https://github.com/red-minitool/minitool-public-skill.git#beta' --github-transport skills-cn --json
+redminitool skill list --source 'https://github.com/red-minitool/minitool-public-skill.git#main' --github-transport skills-cn --json
 ```
 
 示例中的仓库及 ref 以本次口令为准。检查或更新已安装组合时只加通道参数，沿用锁记录。私有 GitHub 仓库使用 `--github-transport direct`。SSH 地址及其他 Git 托管平台的仓库沿用直连。自动重试仍失败时报告两条通道的实际错误。鉴权失败、缺少 ref 或 Skill 等错误按原原因处理。
@@ -104,3 +104,5 @@ redminitool docs get <实际专题ID> --env '<本次约定环境>' --json
 ```
 
 urls 只显示入口，不算已读目录。topics 返回结构化目录，index 返回 llms.txt；先阅读其中之一再取正文。每次沿用同一目标环境。仅在用户或项目明确提供自定义文档站时使用 `--docs-origin`，不为掩盖错误临时换站。JSON 成功、真实退出码和正文内容要同时核对。
+
+例如，目录若返回 `data.topics.media.documents[0].slug = "capability-media"`，选图任务可用 `redminitool docs get media --json` 取回该专题正文。若收到 `DOCS_TOPIC_NOT_FOUND`，按 [Skill 中的目录纠错步骤](../SKILL.md#先发现目录再读取正文)重读本次站点的目录，再用实际专题键查询。

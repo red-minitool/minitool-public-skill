@@ -3,7 +3,7 @@ name: minitool-official-publish-bar
 description: >-
   为已有小红书小工具页面新增或整改官方底部发布 Bar，复用标准 HTML、局部样式和 SVG，适配保存本地、上传素材／重新上传、发笔记的样式、安全区与小工具 SDK 接线。用于创作发布类小工具的底栏适配，保留页面原有内容和业务流程。
 metadata:
-  version: "0.0.1"
+  version: "0.0.3"
 ---
 
 # 官方发布底栏适配
@@ -24,7 +24,7 @@ metadata:
 
 | 动作 | 必须核对的 SDK 接口 | 接入边界 |
 | --- | --- | --- |
-| 保存本地 | `window.xhs.miniTool.saveImageToPhotosAlbum({ filePath })` | 保存当前作品导出的本地图片或 base64 data:URI；不能直接传网络 URL |
+| 保存本地 | `window.xhs.miniTool.saveImageToPhotosAlbum({ filePath })` | 在保存按钮的 `click` 回调内直接调用，传当前作品的本地图片路径或 base64 data:URI，不能传网络 URL |
 | 上传素材／重新上传 | `window.xhs.miniTool.chooseMedia(options)` | 客户端 `9.59+` 才调用；选材并把 `tempFiles` 接入作品，不是上传接口；成功接入后“上传素材”变为“重新上传” |
 | 发笔记 | `window.xhs.miniTool.postNote(options)` | 带当前作品进入发布页；成功回执不代表笔记已发表，不伪造 `noteId` |
 
